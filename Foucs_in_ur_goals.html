@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bulb</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="lampadario">
+        <input type="radio" name="switch" value="on" />
+        <input type="radio" name="switch" value="off" checked="checked"/>
+        <label for="switch"></label>
+        <div id="filo"></div>
+        <div id="lampadina">
+            <div id="sorpresa">
+                <div id="footer">
+                    FOCUS ON GOALS , NOT HOLS
+                </div>
+                <div id="shadow">
+                    FOCUS ON GOALS , NOT HOLS
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+  document.addEventListener('DOMContentLoaded', function(){
+    var footer = document.getElementById('footer');
+    var shadow = document.getElementById('shadow');
+    if (footer && footer.parentNode !== document.body) document.body.appendChild(footer);
+    if (shadow && shadow.parentNode !== document.body) document.body.appendChild(shadow);
+  });
+  document.addEventListener("DOMContentLoaded", function () {
+  const onSwitch = document.querySelector('input[value="on"]');
+  const offSwitch = document.querySelector('input[value="off"]');
+  const footer = document.getElementById("footer");
+  const shadow = document.getElementById("shadow");
+
+  function updateText() {
+    if (onSwitch.checked) {
+      footer.style.opacity = "1";
+      shadow.style.opacity = "1";
+    } else {
+      footer.style.opacity = "0";
+      shadow.style.opacity = "0";
+    }
+  }
+
+  // شغل أول مرة
+  updateText();
+
+  // لما اضغط على on أو off
+  onSwitch.addEventListener("change", updateText);
+  offSwitch.addEventListener("change", updateText);
+});
+</script>
+</body>
+</html>
